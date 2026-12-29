@@ -573,7 +573,7 @@ func (tr *TaskRecord) SetResponse(resp *llm.ChatResponse, duration time.Duration
 				}
 				toolCallsJSON = append(toolCallsJSON, entry)
 			}
-			p.WriteLLMResponse(fs.FilePath, tr.Type, content, choice.Message.ReasoningContent, toolCallsJSON, resp.Model, *usage, duration, nativeTurnForJSON(tr.Response.Native))
+			p.WriteLLMResponse(fs.FilePath, tr.Type, tr.RequestNo, content, choice.Message.ReasoningContent, toolCallsJSON, resp.Model, *usage, duration, nativeTurnForJSON(tr.Response.Native))
 		}
 	}
 }
@@ -599,8 +599,8 @@ func (sh *SessionHistory) LLMFailures() int64 {
 
 // AddToolResult appends a tool call result to this task record and writes a
 // tool_call record to the JSONL stream.
-func (tr *TaskRecord) AddToolResult(toolName, arguments, result string) {
-	tr.addToolResult(toolName, arguments, result, true, 0)
+func (tr *TaskRecord) AddToolResult(toolName, arguments, result string, duration time.Duration) {
+	tr.addToolResult(toolName, arguments, result, true, duration)
 }
 
 // AddToolFailure appends and persists a failed tool call result.
